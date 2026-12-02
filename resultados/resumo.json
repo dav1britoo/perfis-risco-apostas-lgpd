@@ -1,0 +1,407 @@
+{
+  "parametros_gerador": {
+    "pgsi_intercepto": 1.2,
+    "pgsi_v": 0.75,
+    "idade_v": -4.0,
+    "deposito_v": 0.45,
+    "aposta_media_v": 0.35,
+    "dias_ativos_v": 0.5,
+    "recencia_v": -0.45,
+    "madrugada_v": 0.4,
+    "saque_cancelado_v": 0.5,
+    "satisfacao_v": -1.3,
+    "contas_v": 0.7,
+    "faltantes_autodeclarados": 0.04
+  },
+  "N": 1500,
+  "semente": 42,
+  "prevalencia_alto_risco": 0.13333333333333333,
+  "n_alto_risco": 200,
+  "pgsi_mediana": 2.0,
+  "pgsi_iqr": [
+    1.0,
+    5.0
+  ],
+  "faltantes": {
+    "gambling_satisfaction": 49,
+    "no_wagering_accounts": 57
+  },
+  "kmeans": {
+    "k": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "wcss": [
+      12388.056318311343,
+      11420.50066447671,
+      10808.491814645204,
+      10315.59475888326,
+      9881.281337104974,
+      9503.752252380913,
+      9169.795810740514
+    ],
+    "silhueta": [
+      0.15546509773906264,
+      0.1344094710282725,
+      0.09300854447858375,
+      0.09028898549752462,
+      0.09177606874049946,
+      0.0914833168047156,
+      0.09440200088405735
+    ],
+    "k_maior_silhueta": 2
+  },
+  "kmeans_k2": {
+    "tamanhos": [
+      730,
+      770
+    ],
+    "prevalencia": [
+      0.25616438356164384,
+      0.016883116883116882
+    ],
+    "captura": [
+      0.935,
+      0.065
+    ]
+  },
+  "kmeans_k3": {
+    "silhueta": 0.1344094710282725,
+    "perfis": [
+      {
+        "perfil": "Perfil A",
+        "n": 629,
+        "prevalencia_pgsi8": 0.01589825119236884,
+        "pgsi_medio": 1.3672496025437202,
+        "idade_mediana": 43.0,
+        "deposito_mediano": 17.02,
+        "aposta_mediana": 11.17,
+        "dias_ativos_mediana": 5.0,
+        "satisfacao_mediana": 8.0,
+        "contas_mediana": 1.0,
+        "pct_madrugada_mediana": 7.7,
+        "captura_alto_risco": 0.05
+      },
+      {
+        "perfil": "Perfil B",
+        "n": 585,
+        "prevalencia_pgsi8": 0.18803418803418803,
+        "pgsi_medio": 4.924786324786325,
+        "idade_mediana": 35.0,
+        "deposito_mediano": 44.87,
+        "aposta_mediana": 21.62,
+        "dias_ativos_mediana": 9.0,
+        "satisfacao_mediana": 5.0,
+        "contas_mediana": 2.0,
+        "pct_madrugada_mediana": 13.0,
+        "captura_alto_risco": 0.55
+      },
+      {
+        "perfil": "Perfil C",
+        "n": 286,
+        "prevalencia_pgsi8": 0.27972027972027974,
+        "pgsi_medio": 6.27972027972028,
+        "idade_mediana": 34.5,
+        "deposito_mediano": 48.535,
+        "aposta_mediana": 21.3,
+        "dias_ativos_mediana": 9.0,
+        "satisfacao_mediana": 5.0,
+        "contas_mediana": 2.0,
+        "pct_madrugada_mediana": 15.149999999999999,
+        "captura_alto_risco": 0.4
+      }
+    ]
+  },
+  "split": {
+    "treino": 1050,
+    "teste": 450,
+    "alto_risco_treino": 140,
+    "alto_risco_teste": 60
+  },
+  "classificacao": [
+    {
+      "Configuracao": "C1: 30 dias (conta)",
+      "Modelo": "XGBoost",
+      "N_atributos": 8,
+      "Limiar_Youden": 0.20403489470481873,
+      "AUROC_CV_media": 0.8001726844583987,
+      "AUROC_CV_dp": 0.05528847376162808,
+      "AUROC_teste": 0.8172222222222222,
+      "IC95_inf": 0.7654562446913685,
+      "IC95_sup": 0.8641538733788761,
+      "AUPRC": 0.34863663949210105,
+      "Sensibilidade": 0.7833333333333333,
+      "Especificidade": 0.6948717948717948,
+      "Precisao": 0.28313253012048195,
+      "Acuracia": 0.7066666666666667,
+      "Acuracia_balanceada": 0.7391025641025641,
+      "TP": 47,
+      "TN": 271,
+      "FP": 119,
+      "FN": 13
+    },
+    {
+      "Configuracao": "C1: 30 dias (conta)",
+      "Modelo": "Random Forest",
+      "N_atributos": 8,
+      "Limiar_Youden": 0.3035165889665892,
+      "AUROC_CV_media": 0.8137990580847724,
+      "AUROC_CV_dp": 0.05095401790860548,
+      "AUROC_teste": 0.8200427350427351,
+      "IC95_inf": 0.7636769558377776,
+      "IC95_sup": 0.8678425901679214,
+      "AUPRC": 0.3553776997222902,
+      "Sensibilidade": 0.8,
+      "Especificidade": 0.7282051282051282,
+      "Precisao": 0.3116883116883117,
+      "Acuracia": 0.7377777777777778,
+      "Acuracia_balanceada": 0.764102564102564,
+      "TP": 48,
+      "TN": 284,
+      "FP": 106,
+      "FN": 12
+    },
+    {
+      "Configuracao": "C2: 6 meses (conta)",
+      "Modelo": "XGBoost",
+      "N_atributos": 8,
+      "Limiar_Youden": 0.22556167840957642,
+      "AUROC_CV_media": 0.8271585557299843,
+      "AUROC_CV_dp": 0.04623333856427643,
+      "AUROC_teste": 0.8356837606837606,
+      "IC95_inf": 0.7874075491937461,
+      "IC95_sup": 0.877150745651585,
+      "AUPRC": 0.45290121759453195,
+      "Sensibilidade": 0.7833333333333333,
+      "Especificidade": 0.7666666666666667,
+      "Precisao": 0.34057971014492755,
+      "Acuracia": 0.7688888888888888,
+      "Acuracia_balanceada": 0.775,
+      "TP": 47,
+      "TN": 299,
+      "FP": 91,
+      "FN": 13
+    },
+    {
+      "Configuracao": "C2: 6 meses (conta)",
+      "Modelo": "Random Forest",
+      "N_atributos": 8,
+      "Limiar_Youden": 0.3081846352993413,
+      "AUROC_CV_media": 0.8360910518053376,
+      "AUROC_CV_dp": 0.045696829024152896,
+      "AUROC_teste": 0.8416239316239317,
+      "IC95_inf": 0.790993611854813,
+      "IC95_sup": 0.884413332139295,
+      "AUPRC": 0.4322270878338071,
+      "Sensibilidade": 0.7666666666666667,
+      "Especificidade": 0.7435897435897436,
+      "Precisao": 0.3150684931506849,
+      "Acuracia": 0.7466666666666667,
+      "Acuracia_balanceada": 0.7551282051282051,
+      "TP": 46,
+      "TN": 290,
+      "FP": 100,
+      "FN": 14
+    },
+    {
+      "Configuracao": "C3: 30 dias (conta + autodeclarados)",
+      "Modelo": "XGBoost",
+      "N_atributos": 10,
+      "Limiar_Youden": 0.2026299387216568,
+      "AUROC_CV_media": 0.8285243328100472,
+      "AUROC_CV_dp": 0.053016666846090604,
+      "AUROC_teste": 0.8667521367521367,
+      "IC95_inf": 0.8223959656446657,
+      "IC95_sup": 0.907927673551935,
+      "AUPRC": 0.45818275029710864,
+      "Sensibilidade": 0.8,
+      "Especificidade": 0.7717948717948718,
+      "Precisao": 0.35036496350364965,
+      "Acuracia": 0.7755555555555556,
+      "Acuracia_balanceada": 0.785897435897436,
+      "TP": 48,
+      "TN": 301,
+      "FP": 89,
+      "FN": 12
+    },
+    {
+      "Configuracao": "C3: 30 dias (conta + autodeclarados)",
+      "Modelo": "Random Forest",
+      "N_atributos": 10,
+      "Limiar_Youden": 0.3290033605713172,
+      "AUROC_CV_media": 0.8371585557299843,
+      "AUROC_CV_dp": 0.05122942573659096,
+      "AUROC_teste": 0.8702564102564102,
+      "IC95_inf": 0.8255529317921274,
+      "IC95_sup": 0.9119992662738496,
+      "AUPRC": 0.4908374881915954,
+      "Sensibilidade": 0.8,
+      "Especificidade": 0.7871794871794872,
+      "Precisao": 0.366412213740458,
+      "Acuracia": 0.7888888888888889,
+      "Acuracia_balanceada": 0.7935897435897437,
+      "TP": 48,
+      "TN": 307,
+      "FP": 83,
+      "FN": 12
+    },
+    {
+      "Configuracao": "C4: 6 meses (conta + autodeclarados)",
+      "Modelo": "XGBoost",
+      "N_atributos": 10,
+      "Limiar_Youden": 0.2486191838979721,
+      "AUROC_CV_media": 0.8455572998430141,
+      "AUROC_CV_dp": 0.04433414418456742,
+      "AUROC_teste": 0.8715811965811966,
+      "IC95_inf": 0.8288829503829502,
+      "IC95_sup": 0.9095427714295803,
+      "AUPRC": 0.5454831112179743,
+      "Sensibilidade": 0.7166666666666667,
+      "Especificidade": 0.8128205128205128,
+      "Precisao": 0.3706896551724138,
+      "Acuracia": 0.8,
+      "Acuracia_balanceada": 0.7647435897435897,
+      "TP": 43,
+      "TN": 317,
+      "FP": 73,
+      "FN": 17
+    },
+    {
+      "Configuracao": "C4: 6 meses (conta + autodeclarados)",
+      "Modelo": "Random Forest",
+      "N_atributos": 10,
+      "Limiar_Youden": 0.2888338329451467,
+      "AUROC_CV_media": 0.8525431711145997,
+      "AUROC_CV_dp": 0.04300295779039938,
+      "AUROC_teste": 0.8683333333333334,
+      "IC95_inf": 0.8242470178308365,
+      "IC95_sup": 0.9078011467859235,
+      "AUPRC": 0.45656623409405694,
+      "Sensibilidade": 0.8,
+      "Especificidade": 0.7717948717948718,
+      "Precisao": 0.35036496350364965,
+      "Acuracia": 0.7755555555555556,
+      "Acuracia_balanceada": 0.785897435897436,
+      "TP": 48,
+      "TN": 301,
+      "FP": 89,
+      "FN": 12
+    }
+  ],
+  "comparacoes_auc_xgb": {
+    "C3 - C1": {
+      "dif": 0.04952991452991451,
+      "ic95": [
+        0.016470166354689526,
+        0.08498051836144031
+      ]
+    },
+    "C4 - C2": {
+      "dif": 0.03589743589743599,
+      "ic95": [
+        0.013076875293879861,
+        0.06005306846064223
+      ]
+    },
+    "C2 - C1": {
+      "dif": 0.018461538461538418,
+      "ic95": [
+        -0.021028899066310218,
+        0.05602820412725272
+      ]
+    },
+    "C4 - C3": {
+      "dif": 0.004829059829059901,
+      "ic95": [
+        -0.025756069459522055,
+        0.03403032330827064
+      ]
+    }
+  },
+  "shap_C3_importancia_pct": {
+    "gambling_satisfaction": 21.600000381469727,
+    "days_since_last_bet": 15.0,
+    "no_wagering_accounts": 14.399999618530273,
+    "deposit_intensity_30d": 11.600000381469727,
+    "mean_stake_30d": 9.600000381469727,
+    "active_days_30d": 9.399999618530273,
+    "pct_bets_midnight_6am_30d": 8.0,
+    "days_registered": 4.400000095367432,
+    "age": 4.199999809265137,
+    "cancelled_withdrawals_30d": 1.899999976158142
+  },
+  "limiar_C3_xgb": 0.2026299387216568,
+  "caso_individual": {
+    "user_id": 1381,
+    "prob_alto_risco": 0.5732990503311157,
+    "pgsi_real": 9,
+    "base_value_logodds": -0.013621690683066845,
+    "valores": {
+      "age": 54.0,
+      "days_registered": 1128.0,
+      "deposit_intensity_30d": 48.57,
+      "mean_stake_30d": 26.99,
+      "active_days_30d": 12.0,
+      "days_since_last_bet": 0.0,
+      "pct_bets_midnight_6am_30d": 14.9,
+      "cancelled_withdrawals_30d": 2.0,
+      "gambling_satisfaction": 5.0,
+      "no_wagering_accounts": 3.0
+    },
+    "contribuicoes_shap": {
+      "cancelled_withdrawals_30d": 0.5490000247955322,
+      "mean_stake_30d": 0.35100001096725464,
+      "deposit_intensity_30d": 0.30799999833106995,
+      "no_wagering_accounts": 0.2160000056028366,
+      "active_days_30d": 0.13899999856948853,
+      "days_registered": 0.11100000143051147,
+      "pct_bets_midnight_6am_30d": -0.004000000189989805,
+      "gambling_satisfaction": -0.17399999499320984,
+      "days_since_last_bet": -0.41200000047683716,
+      "age": -0.7749999761581421
+    }
+  },
+  "sensibilidade": [
+    {
+      "efeito_autodeclarados": 0.0,
+      "Configuracao": "C1: 30 dias (conta)",
+      "AUROC_teste": 0.8172222222222222,
+      "AUPRC_teste": 0.34863663949210105
+    },
+    {
+      "efeito_autodeclarados": 0.0,
+      "Configuracao": "C3: 30 dias (conta + autodeclarados)",
+      "AUROC_teste": 0.7998717948717949,
+      "AUPRC_teste": 0.3230209734418401
+    },
+    {
+      "efeito_autodeclarados": 0.5,
+      "Configuracao": "C1: 30 dias (conta)",
+      "AUROC_teste": 0.8172222222222222,
+      "AUPRC_teste": 0.34863663949210105
+    },
+    {
+      "efeito_autodeclarados": 0.5,
+      "Configuracao": "C3: 30 dias (conta + autodeclarados)",
+      "AUROC_teste": 0.8365811965811966,
+      "AUPRC_teste": 0.4075442456928764
+    },
+    {
+      "efeito_autodeclarados": 1.0,
+      "Configuracao": "C1: 30 dias (conta)",
+      "AUROC_teste": 0.8172222222222222,
+      "AUPRC_teste": 0.34863663949210105
+    },
+    {
+      "efeito_autodeclarados": 1.0,
+      "Configuracao": "C3: 30 dias (conta + autodeclarados)",
+      "AUROC_teste": 0.8667521367521367,
+      "AUPRC_teste": 0.45818275029710864
+    }
+  ]
+}

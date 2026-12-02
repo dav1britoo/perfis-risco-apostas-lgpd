@@ -1,0 +1,11 @@
+,mean_abs_shap,importancia_relativa_pct
+gambling_satisfaction,0.9097948,21.6
+days_since_last_bet,0.63496673,15.0
+no_wagering_accounts,0.6080183,14.4
+deposit_intensity_30d,0.49079093,11.6
+mean_stake_30d,0.40410638,9.6
+active_days_30d,0.3960823,9.4
+pct_bets_midnight_6am_30d,0.3370613,8.0
+days_registered,0.1845274,4.4
+age,0.17599918,4.2
+cancelled_withdrawals_30d,0.080136865,1.9

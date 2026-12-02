@@ -1,0 +1,4 @@
+perfil,n,prevalencia_pgsi8,pgsi_medio,idade_mediana,deposito_mediano,aposta_mediana,dias_ativos_mediana,satisfacao_mediana,contas_mediana,pct_madrugada_mediana,captura_alto_risco
+Perfil A,629,0.01589825119236884,1.3672496025437202,43.0,17.02,11.17,5.0,8.0,1.0,7.7,0.05
+Perfil B,585,0.18803418803418803,4.924786324786325,35.0,44.87,21.62,9.0,5.0,2.0,13.0,0.55
+Perfil C,286,0.27972027972027974,6.27972027972028,34.5,48.535,21.3,9.0,5.0,2.0,15.149999999999999,0.4
